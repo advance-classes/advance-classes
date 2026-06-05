@@ -1,5 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     
+    // --- Dark Mode Toggle ---
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+    }
     // --- Sticky Header & Active Navigation ---
     const header = document.getElementById('header');
     const sections = document.querySelectorAll('section');
@@ -155,6 +174,66 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflow = 'auto';
         }
     });
+
+    // --- Animated Counters ---
+    const counters = document.querySelectorAll('.counter');
+    const speed = 50; 
+    
+    const countObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const targetCounter = entry.target;
+                const target = +targetCounter.getAttribute('data-target');
+                
+                const updateCount = () => {
+                    const count = +targetCounter.innerText;
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        targetCounter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        targetCounter.innerText = target;
+                    }
+                };
+                updateCount();
+                observer.unobserve(targetCounter);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => {
+        countObserver.observe(counter);
+    });
+
+    // --- Auto-Popup Admission Banner ---
+    const admissionPopup = document.getElementById('admissionPopup');
+    if (admissionPopup) {
+        const closePopupBtn = document.getElementById('closePopupBtn');
+        const popupAdmitBtn = document.getElementById('popupAdmitBtn');
+
+        if (!sessionStorage.getItem('popupShown')) {
+            setTimeout(() => {
+                admissionPopup.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                sessionStorage.setItem('popupShown', 'true');
+            }, 3000);
+        }
+
+        const closeAdPopup = () => {
+            admissionPopup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        if (closePopupBtn) closePopupBtn.addEventListener('click', closeAdPopup);
+        if (popupAdmitBtn) popupAdmitBtn.addEventListener('click', closeAdPopup);
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === admissionPopup) {
+                closeAdPopup();
+            }
+        });
+    }
 });
 
 // Global Print Function

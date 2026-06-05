@@ -48,6 +48,9 @@
                 </ul>
             </nav>
             <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
                 <a href="#admission" class="btn btn-primary-outline">Admission Form</a>
                 <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
             </div>
@@ -64,26 +67,37 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <!-- Floating Emojis Background -->
+        <div class="hero-bg-emojis">
+            <span class="emoji-1">📚</span>
+            <span class="emoji-2">🎓</span>
+            <span class="emoji-3">✍️</span>
+            <span class="emoji-4">🏅</span>
+            <span class="emoji-5">🎒</span>
+            <span class="emoji-6">📖</span>
+        </div>
+        
         <div class="hero-content">
-            <span class="badge">BSEB 10th ka No.1 Institute</span>
+            <span class="badge"><i class="fas fa-star"></i> BSEB 10th ka No.1 Institute</span>
             <h1 class="hero-title">Bihar Board 10th Ki <br><span class="text-gradient">Best Taiyari</span></h1>
             <p class="hero-subtitle">Saharsa ka sabse bharosemand institute, jahan har saal students naye records banate hain. Vishesh taur par <strong>10th BSEB (Hindi Medium)</strong> ke liye 100% result aur behtareen marks ki guarantee!</p>
+            
             <div class="hero-buttons">
-                <a href="#courses" class="btn btn-primary">Hamare Batches</a>
-                <a href="#student-portal" class="btn btn-secondary"><i class="fas fa-trophy"></i> Results Dekhein</a>
+                <a href="#courses" class="btn btn-primary"><i class="fas fa-book-open"></i> Hamare Batches</a>
+                <a href="#student-portal" class="btn btn-secondary"><i class="fas fa-trophy" style="color: #f59e0b;"></i> Results Dekhein</a>
             </div>
             
-            <div class="hero-stats">
+            <div class="hero-stats" id="statsSection">
                 <div class="stat-item">
-                    <h2>500+</h2>
+                    <h2><span class="counter" data-target="500">0</span>+</h2>
                     <p>Happy Students</p>
                 </div>
                 <div class="stat-item">
-                    <h2>Weekly</h2>
-                    <p>Mock Tests</p>
+                    <h2><span class="counter" data-target="50">0</span>+</h2>
+                    <p>Weekly Tests</p>
                 </div>
                 <div class="stat-item">
-                    <h2>100%</h2>
+                    <h2><span class="counter" data-target="100">0</span>%</h2>
                     <p>Board Results</p>
                 </div>
             </div>
@@ -100,7 +114,6 @@
         </div>
         <div class="marquee-container">
             <div class="marquee-track">
-                <!-- Data URI for Boy (Blue background) and Girl (Pink background) generic user icons -->
                 <!-- Group 1 -->
                 <div class="marquee-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23e0e7ff'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%234f46e5'/></svg>" alt="Boy"><h4>Md Gufran</h4><p>448/500 (89.6%)</p></div>
                 <div class="marquee-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23fce7f3'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%23db2777'/></svg>" alt="Girl"><h4>Nandani Kumari</h4><p>447/500 (89.4%)</p></div>
@@ -149,21 +162,27 @@
 
                 <!-- Right: Top Performers Grid -->
                 <div class="toppers-grid-wrapper">
-                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 1.3rem;">🏆 Top 3 Rankers (2026)</h3>
+                    <div class="toppers-header" style="text-align: center; margin-bottom: 2rem;">
+                        <h3 style="color: var(--text-primary); font-size: 1.5rem; font-weight: 800;">🎉 Congratulations! 🎉</h3>
+                        <p style="color: var(--accent-indigo); font-weight: 600;">Top 3 Rankers (Matric 2026)</p>
+                    </div>
                     <div class="toppers-grid">
-                        <div class="topper-card">
+                        <div class="topper-card rank-1-card">
+                            <div class="congrats-ribbon">Topper</div>
                             <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23e0e7ff'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%234f46e5'/></svg>" alt="Md Gufran">
                             <h4>Md Gufran</h4>
                             <p class="batch">448/500 (89.6%)</p>
                             <span class="rank-badge gold">Rank 1</span>
                         </div>
-                        <div class="topper-card">
+                        <div class="topper-card rank-2-card">
+                            <div class="silver-ribbon">2nd Rank</div>
                             <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23fce7f3'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%23db2777'/></svg>" alt="Nandani Kumari">
                             <h4>Nandani Kumari</h4>
                             <p class="batch">447/500 (89.4%)</p>
                             <span class="rank-badge silver">Rank 2</span>
                         </div>
-                        <div class="topper-card">
+                        <div class="topper-card rank-3-card">
+                            <div class="bronze-ribbon">3rd Rank</div>
                             <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23fce7f3'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%23db2777'/></svg>" alt="July Kumari">
                             <h4>July Kumari</h4>
                             <p class="batch">421/500 (84.2%)</p>
@@ -204,6 +223,16 @@
                     <h3>Time Management Tips</h3>
                     <p>Exam hall me time kaise bachaayein aur answer kaise likhein, iski puri training.</p>
                 </div>
+                <div class="feat-box">
+                    <div class="feat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Weekly Tests</h3>
+                    <p>Har hapte padhaye gaye topics ka test hota hai taaki bacchon ki performance lagatar track ki ja sake.</p>
+                </div>
+                <div class="feat-box">
+                    <div class="feat-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Extra Doubt Classes</h3>
+                    <p>Kamjor students ke liye Sunday ko alag se doubt clearing sessions aur extra classes lagti hain.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -234,11 +263,12 @@
             </div>
             
             <div class="course-grid">
-                <div class="course-card" style="border: 2px solid var(--accent-indigo);">
-                    <!-- Batch specific banner using Unsplash math/board image -->
-                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="course-card">
+                    <div class="course-img course-bg-1">
+                        <i class="fas fa-graduation-cap course-bg-icon"></i>
+                    </div>
                     <div class="course-content">
-                        <div class="course-tag" style="background: var(--accent-indigo); color: white;">Special Batch</div>
+                        <div class="course-tag" style="background: var(--accent-indigo); color: white; border-color: transparent;">Special Batch</div>
                         <h3>10th BSEB (Hindi Medium)</h3>
                         <p>Bihar Board ke students ke liye special hindi medium batch. Pure syllabus ki guarantee ke sath taiyari.</p>
                         <ul class="feature-list">
@@ -250,7 +280,9 @@
                 </div>
 
                 <div class="course-card">
-                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="course-img course-bg-2">
+                        <i class="fas fa-book-reader course-bg-icon"></i>
+                    </div>
                     <div class="course-content">
                         <div class="course-tag">Class 1st se 9th</div>
                         <h3>Foundation Classes</h3>
@@ -263,7 +295,9 @@
                 </div>
                 
                 <div class="course-card">
-                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="course-img course-bg-3">
+                        <i class="fas fa-microscope course-bg-icon"></i>
+                    </div>
                     <div class="course-content">
                         <div class="course-tag">Class 11th & 12th</div>
                         <h3>Intermediate Batch</h3>
@@ -343,6 +377,7 @@
         </div>
     </div>
 
+
     <!-- Admission Form Section -->
     <section id="admission" class="admission">
         <div class="container">
@@ -419,6 +454,22 @@
             <p>&copy; 2026 Advance Classes Coaching Centre, Saharsa. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- Auto-Popup Admission Banner -->
+    <div id="admissionPopup" class="modal">
+        <div class="modal-content" style="max-width: 450px; text-align: center; padding: 3rem 2rem;">
+            <span class="close-btn" id="closePopupBtn">&times;</span>
+            <div style="font-size: 3.5rem; margin-bottom: 1rem; animation: floatEmoji 3s ease-in-out infinite;">🚨</div>
+            <h2 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 800; font-size: 1.8rem;">Admission Open!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem; line-height: 1.5;">2026 Board Exams ke liye naye batches shuru ho gaye hain. Apni seat abhi book karein!</p>
+            <a href="#admission" class="btn btn-primary w-100" id="popupAdmitBtn" style="padding: 1rem; font-size: 1.1rem;"><i class="fas fa-paper-plane"></i> Apply Now</a>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/916205415771?text=Hello%20Advance%20Classes,%20mujhe%20admission%20ki%20jaankari%20chahiye." target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
     <!-- Scripts -->
     <script src="results-data.js"></script>
