@@ -1,16 +1,19 @@
 const studentData = [
     { 
         rollNo: "AC101", 
-        name: "Aarav Sharma", 
+        name: "KAIF", 
         class: "10th", 
-        batch: "Morning",
-        attendance: "92%",
-        photo: "https://randomuser.me/api/portraits/men/32.jpg",
+        batch: "2023-24",
+        attendance: "95%",
+        photo: "kaif_2d.png",
+        hardcodedTotal: "430/500",
+        hardcodedPerc: "86%",
         subjects: [
-            { name: "Mathematics", marks: 95, total: 100 },
-            { name: "Science", marks: 88, total: 100 },
-            { name: "English", marks: 90, total: 100 },
-            { name: "Social Studies", marks: 85, total: 100 }
+            { name: "Mathematics", marks: "**", total: 100 },
+            { name: "Science", marks: "**", total: 100 },
+            { name: "Social Science", marks: "**", total: 100 },
+            { name: "English", marks: "**", total: 100 },
+            { name: "Hindi", marks: "**", total: 100 }
         ],
         remarks: "Excellent performance, keep it up!",
         rank: 1

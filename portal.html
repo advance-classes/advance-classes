@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Advance Classes Saharsa</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="logo-text">
+                    <h1>ADVANCE CLASSES</h1>
+                    <p>Coaching Centre</p>
+                </div>
+            </a>
+            
+            <nav id="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#bseb-help">10th BSEB</a></li>
+                    <li><a href="portal.html" class="active highlight-link">Student Portal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Portal Section -->
+    <section class="sms-section bg-light" style="min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 4rem 1.5rem;">
+        <div class="sms-login-card" style="width: 100%; max-width: 500px; text-align: center;">
+            <div style="font-size: 3rem; color: var(--accent-indigo); margin-bottom: 1rem;"><i class="fas fa-laptop-code"></i></div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.8rem;">Student Portal Login</h3>
+            <p style="margin-bottom: 2rem;">Weekly test report card download karne ke liye apna Roll Number daaliye.</p>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="rollInput" placeholder="Enter Roll No (e.g. AC101)" autocomplete="off">
+                </div>
+                <button id="loginBtn" class="btn btn-primary w-100" style="padding: 1rem; font-size: 1.1rem; border-radius: var(--radius);">
+                    View Report Card <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div id="loginError" class="error-msg"></div>
+            
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-secondary);">
+                <p><i class="fas fa-info-circle"></i> Agar aap apna roll number bhool gaye hain, toh kripya institute office se sampark karein.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="brand-col">
+                    <a href="index.html" class="logo footer-logo" style="margin-bottom: 1.5rem;">
+                        <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="logo-text"><h2>ADVANCE CLASSES</h2></div>
+                    </a>
+                    <p>Saharsa ka sabse bharosemand institute, 10th BSEB (Hindi Medium) ki behtareen taiyari ke liye.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Advance Classes Coaching Centre, Saharsa. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Result Report Card Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content" id="printArea">
+            <button class="close-btn" id="closeModal"><i class="fas fa-times"></i></button>
+            <div class="report-card">
+                <div class="rc-header">
+                    <div class="rc-logo"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="rc-institute">
+                        <h2>ADVANCE CLASSES COACHING CENTRE</h2>
+                        <p>Siradey Patti, Dighiya Chauk, Saharsa</p>
+                    </div>
+                </div>
+
+                <div class="rc-student-info">
+                    <img src="" id="rcPhoto" alt="Student Photo" class="rc-avatar">
+                    <div class="rc-details">
+                        <div class="detail-row"><span class="label">Name</span><strong id="rcName"></strong></div>
+                        <div class="detail-row"><span class="label">Roll No</span><strong id="rcRoll"></strong></div>
+                        <div class="detail-row"><span class="label">Class</span><strong id="rcClass"></strong></div>
+                        <div class="detail-row"><span class="label">Batch</span><strong id="rcBatch"></strong></div>
+                        <div class="detail-row"><span class="label">Attendance</span><strong id="rcAtt"></strong></div>
+                    </div>
+                </div>
+
+                <table class="rc-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Total Marks</th>
+                            <th>Marks Obtained</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rcMarksBody">
+                        <!-- Marks injected by JS -->
+                    </tbody>
+                </table>
+
+                <div class="rc-summary">
+                    <div class="summary-box">
+                        <p>Total Marks</p>
+                        <h3 id="rcTotal">0/0</h3>
+                    </div>
+                    <div class="summary-box">
+                        <p>Percentage</p>
+                        <h3 id="rcPerc">0%</h3>
+                    </div>
+                    <div class="summary-box">
+                        <p>Weekly Rank</p>
+                        <h3 id="rcRank">0</h3>
+                    </div>
+                </div>
+
+                <div class="rc-footer">
+                    <p><strong>Remarks:</strong> <span id="rcRemarks"></span></p>
+                    <div class="signatures">
+                        <div class="sig-line">Director's Signature</div>
+                        <div class="sig-line">Parent's Signature</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="printReport()"><i class="fas fa-print"></i> Download / Print</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="results-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
