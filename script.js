@@ -257,10 +257,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Center Highlight for Marquee (Coverflow Effect)
     const marqueeItems = document.querySelectorAll('.marquee-item');
     if (marqueeItems.length > 0) {
-        // -45% on left and right means the intersection zone is only the center 10% of the screen
+        // Changed to -35% to give a 30% wide detection zone, working much better on small mobile screens
         const observerOptions = {
             root: null,
-            rootMargin: '0px -45% 0px -45%',
+            rootMargin: '0px -35% 0px -35%',
             threshold: 0
         };
 
@@ -275,6 +275,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }, observerOptions);
 
         marqueeItems.forEach(item => marqueeObserver.observe(item));
+    }
+
+    // Mobile-friendly Scroll Reveal Animations
+    const revealElements = document.querySelectorAll('.feat-box, .course-card, .topper-card, .sms-login-card, .faculty-card');
+    if (revealElements.length > 0) {
+        // Set initial state
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
     }
 
 });
